@@ -5,6 +5,7 @@ import { ConfigModule } from '@nestjs/config';
 import * as path from 'node:path';
 
 import { configProvider } from './app.config.provider';
+import { loggerProvider } from './logger/logger.provider';
 import { FilmsController } from './films/films.controller';
 import { FilmsService } from './films/films.service';
 import { OrderController } from './order/order.controller';
@@ -30,6 +31,6 @@ if (driver !== 'mongodb' && driver !== 'postgres') {
     }),
   ],
   controllers: [FilmsController, OrderController],
-  providers: [configProvider, FilmsService, OrderService],
+  providers: [configProvider, loggerProvider, FilmsService, OrderService],
 })
 export class AppModule {}
