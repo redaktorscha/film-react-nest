@@ -1,0 +1,10 @@
+node_modules
+dist
+.env*
+.git
+*.log
+logs_*
+coverage
+test
+*.spec.ts
+*.tsbuildinfo
