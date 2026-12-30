@@ -1,0 +1,21 @@
+services:
+  nginx:
+    environment:
+      DOMAIN_URL: ${DOMAIN_URL:?Set DOMAIN_URL}
+      DOMAIN_URL2: ${DOMAIN_URL2:-}
+    ports:
+      - "443:443"
+
+  certbot:
+    build: ./certbot
+    image: ${IMAGE_PREFIX:-films}-certbot:${IMAGE_TAG:-local}
+    restart: unless-stopped
+    depends_on:
+      - nginx
+    environment:
+      DOMAIN_URL: ${DOMAIN_URL}
+      DOMAIN_URL2: ${DOMAIN_URL2:-}
+      DOMAIN_EMAIL: ${DOMAIN_EMAIL:-}
+    volumes:
+      - certificates:/etc/letsencrypt
+      - challenges:/var/www/certbot
